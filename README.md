@@ -98,3 +98,7 @@ Configure the variables from `.env.example` in Netlify's environment settings, i
 Published posts, projects, pages, and technologies without usable slugs are excluded from public content and route generation. In Studio, generate the slug and publish the completed document when ready. Publishing does not overwrite the document or invent a slug automatically.
 
 Keep your domain registered at Hostinger. Add the domain in Netlify's Domain management first, then apply the exact external-DNS records Netlify displays in Hostinger. A `www` subdomain generally uses a CNAME; the apex domain follows Netlify's displayed ALIAS/ANAME or A-record instructions. Keep mail-related MX and TXT records intact. Update Sanity CORS origins and Turnstile hostnames to include the domain you actually serve. Vercel Analytics remains disabled on Netlify; a different analytics provider can be configured separately.
+
+### Netlify secret-scanning false positives
+
+`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SANITY_DATASET`, and `NEXT_PUBLIC_SANITY_PROJECT_ID` are public configuration, not credentials. Next.js and the embedded Studio intentionally include them in browser bundles, content URLs, or page metadata. `netlify.toml` exempts exactly these three names through `SECRETS_SCAN_OMIT_KEYS`. All other secret scanning remains enabled. Never place API tokens in a `NEXT_PUBLIC_` variable or extend the exception to server-only credentials such as `SANITY_API_READ_TOKEN`, `SANITY_API_WRITE_TOKEN`, or `RESEND_API_KEY`.
