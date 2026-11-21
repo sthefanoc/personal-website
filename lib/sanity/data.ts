@@ -11,8 +11,14 @@ import {
   TESTIMONIAL_QUERY,
 } from './queries';
 import { env } from '@/lib/env';
+import { routing } from '@/lib/i18n/routing';
 import { samplePosts, seedProjects, seedExperiences } from '@/lib/seed-content';
 import type { Content, Experience, Settings } from '@/lib/content-types';
+function hasSlug<T extends { slug: unknown }>(
+  item: T,
+): item is T & { slug: string } {
+  return typeof item.slug === 'string' && item.slug.trim().length > 0;
+}
 async function query<T>(
   query: string,
   params: Record<string, string>,
@@ -38,7 +44,7 @@ export async function getContents(
         ? seedProjects
         : [];
   const groups = new Map<string, Content[]>();
-  for (const item of all) {
+  for (const item of all.filter(hasSlug)) {
     item.body ??= '';
     item.summary ??= '';
     item.tags ??= [];
@@ -97,8 +103,9 @@ export async function getStaticContentParams(type: 'post' | 'project') {
     : type === 'post'
       ? samplePosts
       : seedProjects;
-  return ['en', 'pt', 'es', 'fr'].flatMap((locale) =>
-    items.map((item) => ({ locale, slug: item.slug })),
+  const slugs = [...new Set(items.filter(hasSlug).map((item) => item.slug))];
+  return routing.locales.flatMap((locale) =>
+    slugs.map((slug) => ({ locale, slug })),
   );
 }
 
@@ -162,7 +169,7 @@ export type Technology = {
 export async function getTechnologies(): Promise<Technology[]> {
   const { allTools } = await import('@/lib/seed-content');
   return sanityClient
-    ? query(TECHNOLOGIES_QUERY, {})
+    ? (await query<Technology[]>(TECHNOLOGIES_QUERY, {})).filter(hasSlug)
     : allTools.map((name) => ({
         _id: name,
         name,

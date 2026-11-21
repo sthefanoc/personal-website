@@ -28,10 +28,12 @@ export async function protect(data: FormData, action: string) {
   )
     return 'unavailable';
   const h = await headers();
-  // Vercel overwrites x-vercel-forwarded-for. Never trust an arbitrary client x-forwarded-for.
+  // Only use the hosting provider’s connection header; never trust arbitrary x-forwarded-for.
   const ip = process.env.VERCEL
     ? h.get('x-vercel-forwarded-for')?.split(',')[0]?.trim()
-    : 'local';
+    : process.env.NETLIFY
+      ? h.get('x-nf-client-connection-ip')
+      : 'local';
   const limiter = new Ratelimit({
     redis: redis(),
     limiter: Ratelimit.slidingWindow(5, '10 m'),

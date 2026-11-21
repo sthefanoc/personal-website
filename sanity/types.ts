@@ -651,105 +651,8 @@ export type AllSanitySchemaTypes =
 
 // Source: lib/sanity/queries.ts
 // Variable: CONTENT_QUERY
-// Query: *[_type == $type && (!defined(publishedAt) || dateTime(publishedAt) <= dateTime(now()))] | order(publishedAt desc){...,"slug":slug.current,"relatedPosts":relatedPosts[]->{_id,title,"slug":slug.current},"technologies":technologies[]->name,"tags":tags[]->title,"translations":*[_type == "translation.metadata" && references(^._id)][0].translations[].value->{language,"slug":slug.current}}
+// Query: *[_type == $type && defined(slug.current) && slug.current != "" && (!defined(publishedAt) || dateTime(publishedAt) <= dateTime(now()))] | order(publishedAt desc){...,"slug":slug.current,"relatedPosts":relatedPosts[]->{_id,title,"slug":slug.current},"technologies":technologies[]->name,"tags":tags[]->title,"translations":*[_type == "translation.metadata" && references(^._id)][0].translations[].value->{language,"slug":slug.current}}
 export type CONTENT_QUERY_RESULT = Array<
-  | {
-      _id: string;
-      _type: 'assist.instruction.context';
-      _createdAt: string;
-      _updatedAt: string;
-      _rev: string;
-      title?: string;
-      context?: Array<{
-        children?: Array<{
-          marks?: Array<string>;
-          text?: string;
-          _type: 'span';
-          _key: string;
-        }>;
-        style?: 'normal';
-        listItem?: never;
-        markDefs?: null;
-        level?: number;
-        _type: 'block';
-        _key: string;
-      }>;
-      slug: null;
-      relatedPosts: null;
-      technologies: null;
-      tags: null;
-      translations: Array<{
-        language: 'en' | 'es' | 'fr' | 'pt' | null;
-        slug: string | null;
-      } | null> | null;
-    }
-  | {
-      _id: string;
-      _type: 'certification';
-      _createdAt: string;
-      _updatedAt: string;
-      _rev: string;
-      title?: string;
-      institution?: string;
-      period?: string;
-      description?: Markdown;
-      url?: string;
-      needsReview?: boolean;
-      slug: null;
-      relatedPosts: null;
-      technologies: null;
-      tags: null;
-      translations: Array<{
-        language: 'en' | 'es' | 'fr' | 'pt' | null;
-        slug: string | null;
-      } | null> | null;
-    }
-  | {
-      _id: string;
-      _type: 'education';
-      _createdAt: string;
-      _updatedAt: string;
-      _rev: string;
-      title?: string;
-      institution?: string;
-      period?: string;
-      description?: Markdown;
-      url?: string;
-      needsReview?: boolean;
-      slug: null;
-      relatedPosts: null;
-      technologies: null;
-      tags: null;
-      translations: Array<{
-        language: 'en' | 'es' | 'fr' | 'pt' | null;
-        slug: string | null;
-      } | null> | null;
-    }
-  | {
-      _id: string;
-      _type: 'experience';
-      _createdAt: string;
-      _updatedAt: string;
-      _rev: string;
-      company?: string;
-      role?: string;
-      location?: string;
-      startDate?: string;
-      endDate?: string;
-      description?: Markdown;
-      achievements?: Array<string>;
-      technologies: Array<string | null> | null;
-      teamSize?: number;
-      peopleManaged?: number;
-      needsReview?: boolean;
-      slug: null;
-      relatedPosts: null;
-      tags: null;
-      translations: Array<{
-        language: 'en' | 'es' | 'fr' | 'pt' | null;
-        slug: string | null;
-      } | null> | null;
-    }
   | {
       _id: string;
       _type: 'page';
@@ -757,7 +660,7 @@ export type CONTENT_QUERY_RESULT = Array<
       _updatedAt: string;
       _rev: string;
       title?: string;
-      slug: string | null;
+      slug: string;
       language?: 'en' | 'es' | 'fr' | 'pt';
       translationKey?: string;
       summary?: string;
@@ -786,7 +689,7 @@ export type CONTENT_QUERY_RESULT = Array<
       _updatedAt: string;
       _rev: string;
       title?: string;
-      slug: string | null;
+      slug: string;
       language?: 'en' | 'es' | 'fr' | 'pt';
       translationKey?: string;
       summary?: string;
@@ -813,7 +716,7 @@ export type CONTENT_QUERY_RESULT = Array<
       _updatedAt: string;
       _rev: string;
       title?: string;
-      slug: string | null;
+      slug: string;
       language?: 'en' | 'es' | 'fr' | 'pt';
       translationKey?: string;
       summary?: string;
@@ -856,112 +759,12 @@ export type CONTENT_QUERY_RESULT = Array<
     }
   | {
       _id: string;
-      _type: 'sanity.fileAsset';
-      _createdAt: string;
-      _updatedAt: string;
-      _rev: string;
-      originalFilename?: string;
-      label?: string;
-      title?: string;
-      description?: string;
-      altText?: string;
-      sha1hash?: string;
-      extension?: string;
-      mimeType?: string;
-      size?: number;
-      assetId?: string;
-      uploadId?: string;
-      path?: string;
-      url?: string;
-      source?: SanityAssetSourceData;
-      slug: null;
-      relatedPosts: null;
-      technologies: null;
-      tags: null;
-      translations: Array<{
-        language: 'en' | 'es' | 'fr' | 'pt' | null;
-        slug: string | null;
-      } | null> | null;
-    }
-  | {
-      _id: string;
-      _type: 'sanity.imageAsset';
-      _createdAt: string;
-      _updatedAt: string;
-      _rev: string;
-      originalFilename?: string;
-      label?: string;
-      title?: string;
-      description?: string;
-      altText?: string;
-      sha1hash?: string;
-      extension?: string;
-      mimeType?: string;
-      size?: number;
-      assetId?: string;
-      uploadId?: string;
-      path?: string;
-      url?: string;
-      metadata?: SanityImageMetadata;
-      source?: SanityAssetSourceData;
-      slug: null;
-      relatedPosts: null;
-      technologies: null;
-      tags: null;
-      translations: Array<{
-        language: 'en' | 'es' | 'fr' | 'pt' | null;
-        slug: string | null;
-      } | null> | null;
-    }
-  | {
-      _id: string;
-      _type: 'siteSettings';
-      _createdAt: string;
-      _updatedAt: string;
-      _rev: string;
-      name?: string;
-      headline?: string;
-      shortBio?: string;
-      avatar?: ImageWithAlt;
-      socials?: Array<
-        {
-          _key: string;
-        } & Link
-      >;
-      contactEmail?: string;
-      defaultSeo?: Seo;
-      navigation?: Array<
-        {
-          _key: string;
-        } & Link
-      >;
-      cv?: Array<{
-        language?: 'en' | 'es' | 'fr' | 'pt';
-        file?: {
-          asset?: SanityFileAssetReference;
-          media?: unknown;
-          _type: 'file';
-        };
-        _type: 'localizedCv';
-        _key: string;
-      }>;
-      slug: null;
-      relatedPosts: null;
-      technologies: null;
-      tags: null;
-      translations: Array<{
-        language: 'en' | 'es' | 'fr' | 'pt' | null;
-        slug: string | null;
-      } | null> | null;
-    }
-  | {
-      _id: string;
       _type: 'tag';
       _createdAt: string;
       _updatedAt: string;
       _rev: string;
       title?: string;
-      slug: string | null;
+      slug: string;
       relatedPosts: null;
       technologies: null;
       tags: null;
@@ -977,7 +780,7 @@ export type CONTENT_QUERY_RESULT = Array<
       _updatedAt: string;
       _rev: string;
       name?: string;
-      slug: string | null;
+      slug: string;
       category?: string;
       icon?: ImageWithAlt;
       proficiencyNote?: string;
@@ -990,44 +793,6 @@ export type CONTENT_QUERY_RESULT = Array<
         language: 'en' | 'es' | 'fr' | 'pt' | null;
         slug: string | null;
       } | null> | null;
-    }
-  | {
-      _id: string;
-      _type: 'testimonial';
-      _createdAt: string;
-      _updatedAt: string;
-      _rev: string;
-      name?: string;
-      role?: string;
-      company?: string;
-      quote?: string;
-      photo?: ImageWithAlt;
-      url?: string;
-      language?: 'en' | 'es' | 'fr' | 'pt';
-      slug: null;
-      relatedPosts: null;
-      technologies: null;
-      tags: null;
-      translations: Array<{
-        language: 'en' | 'es' | 'fr' | 'pt' | null;
-        slug: string | null;
-      } | null> | null;
-    }
-  | {
-      _id: string;
-      _type: 'translation.metadata';
-      _createdAt: string;
-      _updatedAt: string;
-      _rev: string;
-      translations: Array<{
-        language: 'en' | 'es' | 'fr' | 'pt' | null;
-        slug: string | null;
-      } | null> | null;
-      schemaTypes?: Array<string>;
-      slug: null;
-      relatedPosts: null;
-      technologies: null;
-      tags: null;
     }
 >;
 
@@ -1104,11 +869,11 @@ export type QUALIFICATIONS_QUERY_RESULT = Array<
 
 // Source: lib/sanity/queries.ts
 // Variable: TECHNOLOGIES_QUERY
-// Query: *[_type == "technology"]|order(name asc){_id,name,"slug":slug.current,category,proficiencyNote,description}
+// Query: *[_type == "technology" && defined(slug.current) && slug.current != ""]|order(name asc){_id,name,"slug":slug.current,category,proficiencyNote,description}
 export type TECHNOLOGIES_QUERY_RESULT = Array<{
   _id: string;
   name: string | null;
-  slug: string | null;
+  slug: string;
   category: string | null;
   proficiencyNote: string | null;
   description: string | null;
@@ -1117,12 +882,12 @@ export type TECHNOLOGIES_QUERY_RESULT = Array<{
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[_type == $type && (!defined(publishedAt) || dateTime(publishedAt) <= dateTime(now()))] | order(publishedAt desc){...,"slug":slug.current,"relatedPosts":relatedPosts[]->{_id,title,"slug":slug.current},"technologies":technologies[]->name,"tags":tags[]->title,"translations":*[_type == "translation.metadata" && references(^._id)][0].translations[].value->{language,"slug":slug.current}}': CONTENT_QUERY_RESULT;
+    '*[_type == $type && defined(slug.current) && slug.current != "" && (!defined(publishedAt) || dateTime(publishedAt) <= dateTime(now()))] | order(publishedAt desc){...,"slug":slug.current,"relatedPosts":relatedPosts[]->{_id,title,"slug":slug.current},"technologies":technologies[]->name,"tags":tags[]->title,"translations":*[_type == "translation.metadata" && references(^._id)][0].translations[].value->{language,"slug":slug.current}}': CONTENT_QUERY_RESULT;
     '*[_type == "experience"]|order(startDate desc){...,"technologies":technologies[]->name}': EXPERIENCE_QUERY_RESULT;
     '*[_type == "siteSettings" && _id == "siteSettings"][0]{headline,shortBio,"cv":cv[]{language,"url":file.asset->url}}': SETTINGS_QUERY_RESULT;
     '*[_type == "testimonial" && language == $locale]{_id,name,role,company,quote}': TESTIMONIAL_QUERY_RESULT;
     '*[_type in ["education","certification"]]|order(period desc){_id,_type,title,institution,period,description,url,needsReview}': QUALIFICATIONS_QUERY_RESULT;
-    '*[_type == "technology"]|order(name asc){_id,name,"slug":slug.current,category,proficiencyNote,description}': TECHNOLOGIES_QUERY_RESULT;
+    '*[_type == "technology" && defined(slug.current) && slug.current != ""]|order(name asc){_id,name,"slug":slug.current,category,proficiencyNote,description}': TECHNOLOGIES_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

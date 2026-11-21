@@ -54,7 +54,7 @@ Create a signed Sanity webhook to `https://sthefanoc.com/api/revalidate`, trigge
 
 - Verify `sthefanoc.com` (or another sending domain) in Resend. Set `RESEND_API_KEY`, `RESEND_FROM`, and `CONTACT_EMAIL=sthefano@masteradin.com`.
 - Register a Cloudflare Turnstile widget for localhost and your production hostname. Set both site and secret keys. Server verification checks hostname and action. Vercel preview forms require matching preview widget/origin settings; use separate preview configuration.
-- Create an Upstash Redis database and set its REST URL and token. Rate limiting is five attempts per ten minutes per action/IP. On Vercel, only its trusted IP header is used; other hosting needs a trusted proxy integration. Local requests share one rate-limit bucket.
+- Create an Upstash Redis database and set its REST URL and token. Rate limiting is five attempts per ten minutes per action/IP. On Vercel and Netlify, only each provider’s trusted connection IP header is used; other hosting needs a trusted proxy integration. Local requests share one rate-limit bucket.
 - Generate `NEWSLETTER_TOKEN_SECRET` with `openssl rand -hex 32`.
 - Create a Resend custom contact property named **locale** with type **string** before enabling the newsletter.
 
@@ -88,3 +88,13 @@ Add the locale to `lib/i18n/routing.ts`, create a message file with the exact En
 The owner supplied current employment and tools, but not leadership scope, project outcomes, or testimonials. Leadership copy is framed as working principles; no management scope, client endorsements, or impact metrics are fabricated. Before launch, review old experience dates (especially Masteradin), education/certification details, both project case studies, and the three sample posts. Upload the CV and replace sample content. The project thumbnails are illustrative interface studies, not verified screenshots of historical applications.
 
 TypeScript 7 supplies the native compiler through `@typescript/native`. The `typescript` package aliases the official TypeScript 6 compatibility API for ESLint/Next.js tooling, following Microsoft’s side-by-side guidance.
+
+## Netlify deployment
+
+Netlify supports this Next.js application through its automatically detected Next.js adapter. `netlify.toml` sets the build command to `pnpm build`, publish directory to `.next`, and Node to 24. Keep the framework adapter enabled; do not deploy this application as a plain static export.
+
+Configure the variables from `.env.example` in Netlify's environment settings, including build-time public Sanity project/dataset variables and the canonical site URL. Do not add `SANITY_API_WRITE_TOKEN` to the hosting environment: it is only needed locally for seeding. A public Sanity dataset serves published content without the preview token; `SANITY_API_READ_TOKEN` is only used for Draft Mode.
+
+Published posts, projects, pages, and technologies without usable slugs are excluded from public content and route generation. In Studio, generate the slug and publish the completed document when ready. Publishing does not overwrite the document or invent a slug automatically.
+
+Keep your domain registered at Hostinger. Add the domain in Netlify's Domain management first, then apply the exact external-DNS records Netlify displays in Hostinger. A `www` subdomain generally uses a CNAME; the apex domain follows Netlify's displayed ALIAS/ANAME or A-record instructions. Keep mail-related MX and TXT records intact. Update Sanity CORS origins and Turnstile hostnames to include the domain you actually serve. Vercel Analytics remains disabled on Netlify; a different analytics provider can be configured separately.
