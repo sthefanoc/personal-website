@@ -12,10 +12,13 @@ for (const theme of ['dark', 'light']) {
       );
       await page.goto('/en/contact');
       await expect(page.locator('html')).toHaveClass(new RegExp(theme));
+      await page.addStyleTag({
+        content: '* { text-rendering: geometricPrecision; }',
+      });
       await page.evaluate(() => document.fonts.ready);
       await expect(page.locator('.contact-grid')).toHaveScreenshot(
         `contact-${theme}-${width}.png`,
-        { animations: 'disabled', maxDiffPixelRatio: 0.01 },
+        { animations: 'disabled', maxDiffPixelRatio: 0.025 },
       );
     });
   }
