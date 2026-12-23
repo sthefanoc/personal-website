@@ -86,3 +86,11 @@ Keep your domain registered at Hostinger. Add the domain in Netlify's Domain man
 ### Netlify secret-scanning false positives
 
 Only `NEXT_PUBLIC_SITE_URL` is exempt from secret scanning in `netlify.toml`. Keep credentials server-only.
+
+## Cloudflare Workers Builds
+
+Use the Worker name `personal-website`, the production branch `production`, build command `pnpm run build`, production deploy command `npx wrangler deploy` and non-production command `npx wrangler preview`. Workers Builds sets `WORKERS_CI=1`, which selects OpenNext. Other hosts and the test suite keep the usual Next.js build.
+
+To verify the bundle locally without publishing, run `WORKERS_CI=1 pnpm run build` followed by `pnpm exec wrangler deploy --dry-run`. Check that the compressed size stays under your plan limit and that the self-reference matches the Worker name. Preview bindings are separate from production. Keep production credentials out of preview environments.
+
+The highlighter includes JavaScript and TypeScript to keep the Worker small. Register additional grammars in `lib/highlighter.ts` when adding code examples and check the bundle size again.
