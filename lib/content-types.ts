@@ -1,6 +1,7 @@
 export type Content = {
   _id: string;
   _type: 'post' | 'project' | 'page';
+  status: 'draft' | 'published';
   title: string;
   slug: string;
   language: string;

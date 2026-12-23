@@ -1,3 +1,6 @@
+import { statSync } from 'node:fs';
+import * as local from '../../lib/content';
+import { validateContent } from '../../lib/validate-content';
 import { describe, expect, it } from 'vitest';
 import { posts, projects } from '../../lib/content';
 import {
@@ -18,7 +21,8 @@ describe('local content', () => {
       );
       for (const locale of routing.locales) {
         for (const item of items.filter(
-          (i) => Date.parse(i.publishedAt) <= Date.now(),
+          (i) =>
+            i.status === 'published' && Date.parse(i.publishedAt) <= Date.now(),
         )) {
           expect(params).toContainEqual({ locale, slug: item.slug });
           expect(getContent(type, item.slug, locale)?.translationKey).toBe(
@@ -67,5 +71,98 @@ describe('local content', () => {
     const slugs = getTechnologies().map((t) => t.slug);
     expect(slugs).toContain('react');
     expect(new Set(slugs).size).toBe(slugs.length);
+  });
+});
+
+describe('publication checks', () => {
+  it('keeps drafts out of listings, detail pages, static routes and the technology index', () => {
+    for (const type of ['post', 'project'] as const) {
+      const all = type === 'post' ? posts : projects;
+      const draft = {
+        ...all[0],
+        status: 'draft' as const,
+        slug: 'future-draft',
+        _id: 'draft-test',
+        translationKey: 'draft-test',
+        featured: false,
+      };
+      all.push(draft);
+      try {
+        expect(getContent(type, draft.slug, 'en')).toBeUndefined();
+        expect(getContents(type, 'en').map((item) => item._id)).not.toContain(
+          draft._id,
+        );
+        expect(getStaticContentParams(type).map((p) => p.slug)).not.toContain(
+          draft.slug,
+        );
+      } finally {
+        all.pop();
+      }
+    }
+    const visible = new Set([
+      ...local.currentTools,
+      ...[
+        ...routing.locales.flatMap((locale) => [
+          ...getContents('post', locale),
+          ...getContents('project', locale),
+        ]),
+        ...local.experiences.filter((e) => !e.needsReview),
+      ].flatMap((item) => item.technologies ?? []),
+    ]);
+    for (const technology of getTechnologies())
+      expect(visible.has(technology.name)).toBe(true);
+  });
+  it('checks cover, gallery and CV files on disk', () => {
+    const images = [...posts, ...projects, ...local.pages].flatMap((item) => [
+      item.cover,
+      ...(item.gallery ?? []),
+    ]);
+    const files = [
+      ...images.map((image) => image?.src),
+      ...(local.settings.cv?.map((cv) => cv.url) ?? []),
+    ];
+    for (const file of files) {
+      if (file?.startsWith('/'))
+        expect(statSync('public' + file).isFile(), file).toBe(true);
+    }
+  });
+  it('rejects incomplete and misconfigured entries', () => {
+    const first = posts[0];
+    for (const change of [
+      { sample: true },
+      { needsReview: true },
+      { status: 'draft' as const, featured: true },
+      { slug: ' ' },
+      { body: ' ' },
+      { summary: '' },
+      { language: 'de' },
+      { language: 'pt' },
+      { cover: { src: '/image.png' as const, alt: ' ' } },
+      { technologies: ['Unknown'] },
+      { links: [{ label: 'Unsafe', url: 'javascript:alert(1)' }] },
+    ])
+      expect(() =>
+        validateContent({ ...local, posts: [{ ...first, ...change }] }),
+      ).toThrow();
+    expect(() =>
+      validateContent({
+        ...local,
+        projects: [{ ...projects[0], outcome: '' }],
+      }),
+    ).toThrow();
+  });
+  it('allows shared slugs within a translation group and rejects collisions', () => {
+    const first = posts[0];
+    const pt = { ...first, language: 'pt', _id: 'translated' };
+    const check = (item: typeof first) =>
+      validateContent({ ...local, posts: [first, item] });
+    expect(() => check(pt)).not.toThrow();
+    expect(() => check(first)).toThrow(/Duplicate ID/);
+    expect(() => check({ ...pt, translationKey: 'other' })).toThrow(
+      /Duplicate slug/,
+    );
+    expect(() => check({ ...pt, language: 'en', slug: 'different' })).toThrow(
+      /Duplicate translation/,
+    );
   });
 });
