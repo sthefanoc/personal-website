@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { getContents } from '@/lib/sanity/data';
+import { getContents } from '@/lib/data';
 import { PostCard } from '@/components/content-cards';
 import { PageIntro } from '@/components/page-intro';
 import { pageMetadata } from '@/lib/seo';
@@ -24,7 +24,7 @@ export default async function Tag({
   const { locale, tag } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('common');
-  const posts = (await getContents('post', locale)).filter((p) =>
+  const posts = getContents('post', locale).filter((p) =>
     p.tags.includes(decodeURIComponent(tag)),
   );
   return (

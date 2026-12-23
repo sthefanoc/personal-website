@@ -1,11 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import {
-  getContents,
-  getTechnologies,
-  getExperiences,
-} from '@/lib/sanity/data';
-import { currentTools } from '@/lib/seed-content';
+import { getContents, getTechnologies, getExperiences } from '@/lib/data';
+import { currentTools } from '@/lib/content';
 import { Link } from '@/lib/i18n/navigation';
 import { PageIntro } from '@/components/page-intro';
 import { pageMetadata } from '@/lib/seo';
@@ -30,12 +26,10 @@ export default async function Technology({
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('pages');
-  const [projects, posts] = await Promise.all([
-    getContents('project', locale),
-    getContents('post', locale),
-  ]);
-  const tool = (await getTechnologies()).find((tool) => tool.slug === slug);
-  const experience = await getExperiences();
+  const projects = getContents('project', locale);
+  const posts = getContents('post', locale);
+  const tool = getTechnologies().find((tool) => tool.slug === slug);
+  const experience = getExperiences();
   if (!tool) notFound();
   return (
     <div className="container page-space simple-page">

@@ -5,9 +5,9 @@ const csp = [
   "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://va.vercel-scripts.com" +
     (process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''),
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://cdn.sanity.io",
+  "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.sanity.io wss://*.sanity.io https://challenges.cloudflare.com https://vitals.vercel-insights.com" +
+  "connect-src 'self' https://challenges.cloudflare.com https://vitals.vercel-insights.com" +
     (process.env.NODE_ENV === 'development' ? ' ws://localhost:*' : ''),
   "frame-src 'self' https://challenges.cloudflare.com",
   "frame-ancestors 'self'",
@@ -16,9 +16,6 @@ const csp = [
   "form-action 'self'",
 ].join('; ');
 const config: NextConfig = {
-  images: {
-    remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],
-  },
   async headers() {
     return [
       {

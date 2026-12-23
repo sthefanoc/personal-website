@@ -1,10 +1,10 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/lib/i18n/navigation';
-import { getContents, getTestimonials, getSettings } from '@/lib/sanity/data';
+import { getContents, getTestimonials, getSettings } from '@/lib/data';
 import { ProjectCard, PostCard } from '@/components/content-cards';
 import { Reveal } from '@/components/reveal';
 import { Button } from '@/components/ui/button';
-import { currentTools } from '@/lib/seed-content';
+import { currentTools } from '@/lib/content';
 import { pageMetadata, JsonLd } from '@/lib/seo';
 import { env } from '@/lib/env';
 export async function generateMetadata({
@@ -24,12 +24,10 @@ export default async function Home({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('home');
-  const [projects, posts, testimonials, settings] = await Promise.all([
-    getContents('project', locale),
-    getContents('post', locale),
-    getTestimonials(locale),
-    getSettings(),
-  ]);
+  const projects = getContents('project', locale);
+  const posts = getContents('post', locale);
+  const testimonials = getTestimonials(locale);
+  const settings = getSettings();
   return (
     <>
       <JsonLd

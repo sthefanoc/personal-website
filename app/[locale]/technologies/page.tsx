@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PageIntro } from '@/components/page-intro';
-import { getContents, getTechnologies } from '@/lib/sanity/data';
-import { currentTools } from '@/lib/seed-content';
+import { getContents, getTechnologies } from '@/lib/data';
+import { currentTools } from '@/lib/content';
 import { Link } from '@/lib/i18n/navigation';
 import { pageMetadata } from '@/lib/seo';
 export async function generateMetadata({
@@ -26,8 +26,8 @@ export default async function Technologies({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('pages');
-  const projects = await getContents('project', locale);
-  const tools = await getTechnologies();
+  const projects = getContents('project', locale);
+  const tools = getTechnologies();
   return (
     <div className="container page-space">
       <PageIntro

@@ -6,6 +6,5 @@ coverage/
 playwright-report/
 test-results/
 *.tsbuildinfo
-sanity/extract.json
 .vercel/
 .lighthouseci/

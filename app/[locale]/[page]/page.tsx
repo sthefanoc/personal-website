@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { getContent } from '@/lib/sanity/data';
+import { getContent } from '@/lib/data';
 import { Markdown } from '@/components/markdown';
 import { PageIntro } from '@/components/page-intro';
 import { pageMetadata } from '@/lib/seo';
@@ -21,7 +21,7 @@ export default async function SimplePage({ params }: Props) {
   setRequestLocale(locale);
   if (!['now', 'uses'].includes(page)) notFound();
   const t = await getTranslations('pages');
-  const item = await getContent('page', page, locale);
+  const item = getContent('page', page, locale);
   return (
     <div className="container page-space simple-page">
       <PageIntro

@@ -1,9 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import {
-  getExperiences,
-  getSettings,
-  getQualifications,
-} from '@/lib/sanity/data';
+import { getExperiences, getSettings, getQualifications } from '@/lib/data';
 import { PageIntro } from '@/components/page-intro';
 import { Markdown } from '@/components/markdown';
 import { pageMetadata } from '@/lib/seo';
@@ -25,11 +21,9 @@ export default async function About({
   setRequestLocale(locale);
   const t = await getTranslations('about');
   const c = await getTranslations('common');
-  const [experience, settings, qualifications] = await Promise.all([
-    getExperiences(),
-    getSettings(),
-    getQualifications(),
-  ]);
+  const experience = getExperiences();
+  const settings = getSettings();
+  const qualifications = getQualifications();
   const cv =
     settings?.cv?.find((c) => c.language === locale) ||
     settings?.cv?.find((c) => c.language === 'en');

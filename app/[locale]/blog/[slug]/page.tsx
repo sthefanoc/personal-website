@@ -1,12 +1,12 @@
-import { getStaticContentParams } from '@/lib/sanity/data';
+import { getStaticContentParams } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { getContent, getContents } from '@/lib/sanity/data';
+import { getContent, getContents } from '@/lib/data';
 import { Markdown } from '@/components/markdown';
 import { TableOfContents } from '@/components/toc';
 import { NewsletterForm } from '@/components/forms';
 import { TranslationLinks } from '@/components/translation-links';
-import { SanityImage } from '@/components/sanity-image';
+import { ContentImage } from '@/components/content-image';
 import { Link } from '@/lib/i18n/navigation';
 import { pageMetadata, JsonLd } from '@/lib/seo';
 import { readingTime } from '@/lib/markdown';
@@ -14,7 +14,7 @@ import { env } from '@/lib/env';
 type Props = { params: Promise<{ locale: string; slug: string }> };
 export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params;
-  const post = await getContent('post', slug, locale);
+  const post = getContent('post', slug, locale);
   return post
     ? pageMetadata(
         locale,
@@ -29,10 +29,10 @@ export async function generateMetadata({ params }: Props) {
 export default async function Post({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const post = await getContent('post', slug, locale);
+  const post = getContent('post', slug, locale);
   if (!post) notFound();
   const t = await getTranslations('common');
-  const posts = await getContents('post', locale);
+  const posts = getContents('post', locale);
   const index = posts.findIndex((p) => p._id === post._id);
   const related = posts
     .filter(
@@ -124,7 +124,7 @@ export default async function Post({ params }: Props) {
           </p>
         )}
       </header>
-      {post.cover && <SanityImage image={post.cover} />}
+      {post.cover && <ContentImage image={post.cover} />}
       <div className="article-grid">
         <div lang={post.language}>
           <Markdown body={post.body} />
