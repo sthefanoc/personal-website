@@ -16,6 +16,8 @@ const csp = [
   "form-action 'self'",
 ].join('; ');
 const config: NextConfig = {
+  transpilePackages: ['rehype-pretty-code'],
+  turbopack: { resolveAlias: { shiki: './lib/highlighter.ts' } },
   async headers() {
     return [
       {
