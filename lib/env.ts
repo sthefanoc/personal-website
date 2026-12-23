@@ -6,11 +6,6 @@ const optional = z.preprocess(
 export const env = z
   .object({
     NEXT_PUBLIC_SITE_URL: z.string().url().default('https://sthefanoc.com'),
-    NEXT_PUBLIC_SANITY_PROJECT_ID: optional,
-    NEXT_PUBLIC_SANITY_DATASET: z.string().default('production'),
-    SANITY_API_READ_TOKEN: optional,
-    SANITY_API_WRITE_TOKEN: optional,
-    SANITY_WEBHOOK_SECRET: optional,
     RESEND_API_KEY: optional,
     RESEND_FROM: optional,
     CONTACT_EMAIL: z.string().email().default('sthefano@masteradin.com'),

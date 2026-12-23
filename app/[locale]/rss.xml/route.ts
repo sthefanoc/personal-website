@@ -1,4 +1,4 @@
-import { getContents } from '@/lib/sanity/data';
+import { getContents } from '@/lib/data';
 import { escapeXml } from '@/lib/markdown';
 import { env } from '@/lib/env';
 import { routing } from '@/lib/i18n/routing';
@@ -9,7 +9,7 @@ export async function GET(
   const { locale } = await params;
   if (!routing.locales.includes(locale as 'en'))
     return new Response('Not found', { status: 404 });
-  const posts = (await getContents('post', locale)).filter(
+  const posts = getContents('post', locale).filter(
     (p) => !p.sample && !p.seo?.noindex,
   );
   const base = env.NEXT_PUBLIC_SITE_URL;

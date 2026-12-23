@@ -15,7 +15,16 @@
     "language": "Idioma",
     "dark": "Oscuro",
     "light": "Claro",
-    "system": "Sistema"
+    "system": "Sistema",
+    "resume": "Currículum",
+    "engineering": "Ingeniería",
+    "privacy": "Privacidad",
+    "changelog": "Historial de cambios",
+    "main": "Navegación principal",
+    "secondary": "Más páginas",
+    "search": "Buscar una página",
+    "empty": "No se encontraron páginas.",
+    "shortcutHelp": "Usa las flechas para desplazarte entre páginas y pulsa Intro para abrir una."
   },
   "common": {
     "skip": "Saltar al contenido",
@@ -48,15 +57,14 @@
   },
   "home": {
     "eyebrow": "INGENIERÍA · NEGOCIOS · CONEXIONES HUMANAS",
-    "title": "Código con intención.",
-    "titleAccent": "Impacto significativo.",
-    "intro": "Soy Sthefano, desarrollador full stack en São Paulo. Aporto experiencia en negocios, crecimiento y datos para crear cosas útiles para las personas.",
+    "title": "Creo software",
+    "titleAccent": "con visión de negocio.",
+    "intro": "Soy Sthefano, desarrollador full stack en São Paulo. Mi experiencia en economía e inteligencia de negocios me ayuda a decidir qué crear y cómo medir su impacto.",
     "work": "Explora mi trabajo",
-    "about": "Un poco sobre mí",
-    "current": "Actualmente en Unwrapit",
+    "current": "Desarrollador full stack en Unwrapit",
     "since": "Desde octubre de 2022",
     "selected": "Proyectos seleccionados",
-    "selectedIntro": "Algunas cosas que he creado.",
+    "selectedIntro": "Cómo desarrollo para la web.",
     "allProjects": "Todos los proyectos",
     "writing": "Del cuaderno de notas",
     "writingIntro": "Ideas, experimentos y lecciones del camino.",
@@ -67,7 +75,14 @@
     "tools": "Herramientas para pensar",
     "toolsBody": "Un conjunto práctico. Siempre abierto a novedades.",
     "location": "São Paulo, Brasil",
-    "availability": "Feliz en Unwrapit. Siempre abierto a una buena conversación."
+    "availability": "Feliz en Unwrapit. Siempre abierto a una buena conversación.",
+    "job": "Desarrollador full stack",
+    "context": "CONTEXTO",
+    "craft": "OFICIO",
+    "curiosity": "CURIOSIDAD",
+    "understand": "entender",
+    "build": "crear",
+    "learn": "aprender"
   },
   "about": {
     "eyebrow": "UN POCO DE CONTEXTO",
@@ -84,13 +99,12 @@
     "principle2Body": "Comparte el razonamiento y los compromisos para que el equipo pueda contribuir y avanzar.",
     "principle3": "Sigue aprendiendo en equipo",
     "principle3Body": "Deja espacio para preguntas, comentarios y compartir lo aprendido.",
-    "education": "Educación y aprendizaje",
-    "cv": "Mi CV estará disponible cuando lo suba."
+    "education": "Educación y aprendizaje"
   },
   "projects": {
     "eyebrow": "PROYECTOS SELECCIONADOS",
     "title": "Construidos con propósito.",
-    "intro": "Dos proyectos de mi trayectoria en desarrollo web. Los borradores están marcados para revisión.",
+    "intro": "Los problemas que quise resolver, las decisiones que tomé y lo que aprendí al desarrollar para la web.",
     "context": "El contexto",
     "role": "Mi papel",
     "constraints": "Restricciones",
@@ -103,7 +117,7 @@
   "blog": {
     "eyebrow": "EL CUADERNO",
     "title": "Pensando en voz alta.",
-    "intro": "Notas sobre software, herramientas útiles y el encuentro entre tecnología y negocios. Las primeras entradas son ejemplos para este nuevo sitio.",
+    "intro": "Notas sobre software, herramientas útiles y la relación entre tecnología y negocios.",
     "newsletter": "¿Te gustan las notas?"
   },
   "contact": {
