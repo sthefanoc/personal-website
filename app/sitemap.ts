@@ -1,3 +1,4 @@
+import { siteSlugs } from '@/lib/site-pages';
 import type { MetadataRoute } from 'next';
 import { getContents } from '@/lib/data';
 import { env } from '@/lib/env';
@@ -14,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/contact',
     '/now',
     '/uses',
+    ...siteSlugs.map((slug) => '/' + slug),
   ];
   const entries: MetadataRoute.Sitemap = [];
   for (const locale of routing.locales) {
