@@ -15,7 +15,16 @@
     "language": "Language",
     "dark": "Dark",
     "light": "Light",
-    "system": "System"
+    "system": "System",
+    "resume": "Résumé",
+    "engineering": "Engineering",
+    "privacy": "Privacy",
+    "changelog": "Changelog",
+    "main": "Main navigation",
+    "secondary": "More pages",
+    "search": "Find a page",
+    "empty": "No pages found.",
+    "shortcutHelp": "Use the arrow keys to move between pages, then press Enter to open one."
   },
   "common": {
     "skip": "Skip to content",
@@ -48,15 +57,14 @@
   },
   "home": {
     "eyebrow": "ENGINEERING · BUSINESS · HUMAN CONNECTION",
-    "title": "Thoughtful code.",
-    "titleAccent": "Meaningful impact.",
-    "intro": "I’m Sthefano, a full stack developer in São Paulo. I bring a background in business, growth, and data to building useful things for people.",
+    "title": "I build software",
+    "titleAccent": "with business in mind.",
+    "intro": "I’m Sthefano, a full-stack developer in São Paulo. My background in economics and business intelligence shapes how I decide what to build and how to measure its impact.",
     "work": "Explore my work",
-    "about": "A little about me",
-    "current": "Currently building at Unwrapit",
+    "current": "Full-stack developer at Unwrapit",
     "since": "Since October 2022",
     "selected": "Selected work",
-    "selectedIntro": "A few things I’ve put into the world.",
+    "selectedIntro": "How I build for the web.",
     "allProjects": "All projects",
     "writing": "From the notebook",
     "writingIntro": "Ideas, experiments, and lessons along the way.",
@@ -67,7 +75,14 @@
     "tools": "Tools I think with",
     "toolsBody": "A practical toolkit. Always room for something new.",
     "location": "São Paulo, Brazil",
-    "availability": "Happy at Unwrapit. Always open to a good conversation."
+    "availability": "Happy at Unwrapit. Always open to a good conversation.",
+    "job": "Full-stack developer",
+    "context": "CONTEXT",
+    "craft": "CRAFT",
+    "curiosity": "CURIOSITY",
+    "understand": "understand",
+    "build": "build",
+    "learn": "learn"
   },
   "about": {
     "eyebrow": "A BIT OF CONTEXT",
@@ -84,13 +99,12 @@
     "principle2Body": "Share the reasoning and trade-offs so the team can contribute and move forward.",
     "principle3": "Keep learning together",
     "principle3Body": "Make room for questions, feedback, and sharing what we learn.",
-    "education": "Education & learning",
-    "cv": "My CV will be available here once it’s uploaded."
+    "education": "Education & learning"
   },
   "projects": {
     "eyebrow": "SELECTED WORK",
     "title": "Built with purpose.",
-    "intro": "Two projects from my journey through web development. Case study drafts are marked for review.",
+    "intro": "The problems I set out to solve, the choices I made, and what I learned building for the web.",
     "context": "The context",
     "role": "My role",
     "constraints": "Constraints",
@@ -103,7 +117,7 @@
   "blog": {
     "eyebrow": "THE NOTEBOOK",
     "title": "Thinking out loud.",
-    "intro": "Notes on software, useful tools, and the space where technology meets business. The first entries are sample content for this new site.",
+    "intro": "Notes on software, useful tools, and the space where technology meets business.",
     "newsletter": "Enjoy the notebook?"
   },
   "contact": {

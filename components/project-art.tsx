@@ -5,6 +5,19 @@ export function ProjectArt({
   kind: string;
   large?: boolean;
 }) {
+  if (kind === 'personal-website') {
+    return (
+      <div
+        className={`project-art art-site ${large ? 'art-large' : ''}`}
+        aria-hidden="true"
+      >
+        <div className="site-mark">
+          s<span>c.</span>
+        </div>
+        <span className="art-caption">sthefanoc.com · EN / PT / ES / FR</span>
+      </div>
+    );
+  }
   const resume = kind.includes('resume');
   return (
     <div
