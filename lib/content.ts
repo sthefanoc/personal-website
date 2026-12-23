@@ -1,5 +1,11 @@
-import type { Content, Experience } from './content-types';
-export const samplePosts: Content[] = [
+import type {
+  Content,
+  Experience,
+  Settings,
+  Qualification,
+  Technology,
+} from './content-types';
+export const posts: Content[] = [
   {
     _id: 'post-markdown',
     _type: 'post',
@@ -127,7 +133,7 @@ Every moving part has a cost. Ask which decisions are easy to change and which d
 `,
   },
 ];
-export const seedProjects: Content[] = [
+export const projects: Content[] = [
   {
     _id: 'project-masteradin',
     _type: 'project',
@@ -190,7 +196,7 @@ export const seedProjects: Content[] = [
     body: '## What I built\n\nA GraphQL résumé API. This case study is a draft; the original schema and examples will be added after review.',
   },
 ];
-export const seedExperiences: Experience[] = [
+export const experiences: Experience[] = [
   {
     _id: 'exp-unwrapit',
     company: 'Unwrapit',
@@ -239,6 +245,52 @@ export const currentTools = [
   'Claude',
   'Webflow',
 ];
-export const allTools = [
-  ...new Set([...currentTools, ...seedProjects.flatMap((p) => p.technologies)]),
+
+export const pages: Content[] = [];
+export const settings: Settings = { cv: [], testimonials: [] };
+export const qualifications: Qualification[] = [
+  {
+    _id: 'edu-mackenzie',
+    _type: 'education',
+    title: 'Economics',
+    institution: 'Mackenzie',
+    period: '2009–2014',
+    needsReview: true,
+  },
+  {
+    _id: 'edu-ufabc',
+    _type: 'education',
+    title: 'Computer Science',
+    institution: 'UFABC',
+    period: '2018–2019',
+    description: 'Incomplete',
+    needsReview: true,
+  },
+  {
+    _id: 'edu-cxl',
+    _type: 'certification',
+    title: 'Growth Marketing Minidegree',
+    institution: 'CXL Institute',
+    period: '2020',
+    needsReview: true,
+  },
+  {
+    _id: 'cert-bootcamps',
+    _type: 'certification',
+    title: 'Fullstack Python · Front-end ReactJS · Become Remote',
+    institution: 'Bootcamps',
+    period: '2020',
+    needsReview: true,
+  },
 ];
+const tools = new Set([
+  ...currentTools,
+  ...[...projects, ...posts, ...experiences].flatMap(
+    (item) => item.technologies ?? [],
+  ),
+]);
+export const technologies: Technology[] = Array.from(tools, (name) => ({
+  _id: name,
+  name,
+  slug: name.toLowerCase().replaceAll('.', '').replaceAll(' ', '-'),
+}));

@@ -1,4 +1,3 @@
-import NextLink from 'next/link';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import {
   setRequestLocale,
@@ -8,8 +7,6 @@ import {
 import { notFound } from 'next/navigation';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
-import { draftMode } from 'next/headers';
-import { VisualEditing } from 'next-sanity/visual-editing';
 import { routing } from '@/lib/i18n/routing';
 import { Providers } from '@/components/providers';
 import { Header } from '@/components/header';
@@ -41,7 +38,6 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const messages = await getMessages();
   const t = await getTranslations('common');
-  const preview = (await draftMode()).isEnabled;
   return (
     <html
       lang={locale}
@@ -57,18 +53,6 @@ export default async function LocaleLayout({
             <Header />
             <main id="main">{children}</main>
             <Footer />
-            {preview && (
-              <>
-                <NextLink
-                  prefetch={false}
-                  className="draft-banner"
-                  href="/api/draft-mode/disable"
-                >
-                  Exit preview
-                </NextLink>
-                <VisualEditing />
-              </>
-            )}
             {process.env.VERCEL_ENV === 'production' && <Analytics />}
           </Providers>
         </NextIntlClientProvider>

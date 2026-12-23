@@ -1474,26 +1474,6 @@ p {
 .simple-page {
   max-width: 760px;
 }
-.draft-banner {
-  position: fixed;
-  bottom: 15px;
-  right: 15px;
-  background: var(--accent);
-  color: var(--bg);
-  padding: 10px 18px;
-  font-size: 14px;
-  border-radius: 6px;
-  z-index: 100;
-}
-.studio-setup {
-  max-width: 700px;
-  margin: 15vh auto;
-  padding: 30px;
-  font-family: Arial, sans-serif;
-}
-.studio-setup h1 {
-  margin-bottom: 20px;
-}
 .dialog-overlay {
   position: fixed;
   inset: 0;

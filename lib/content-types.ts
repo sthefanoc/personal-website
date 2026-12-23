@@ -28,7 +28,7 @@ export type Content = {
   outcome?: string;
   learned?: string;
   seo?: { title?: string; description?: string; noindex?: boolean };
-  cover?: { asset: { _ref: string }; alt: string };
+  cover?: { src: `/${string}`; alt: string };
   translations?: { language: string; slug: string }[];
 };
 export type Experience = {
@@ -50,10 +50,30 @@ export type Settings = {
   shortBio?: string;
   cv?: { language: string; url: string }[];
   testimonials?: {
+    language: string;
     _id: string;
     name: string;
     role: string;
     company: string;
     quote: string;
   }[];
+};
+
+export type Qualification = {
+  _id: string;
+  _type: 'education' | 'certification';
+  title: string;
+  institution: string;
+  period?: string;
+  description?: string;
+  url?: string;
+  needsReview?: boolean;
+};
+export type Technology = {
+  _id: string;
+  name: string;
+  slug: string;
+  category?: string;
+  description?: string;
+  proficiencyNote?: string;
 };
