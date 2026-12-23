@@ -17,12 +17,13 @@ Open http://localhost:3000. English, Portuguese, Spanish, and French are served 
 
 ## Local content
 
-Edit the typed objects in `lib/content.ts` and rebuild to publish changes. The types live in `lib/content-types.ts`. Use `pnpm dev` to preview edits.
+Edit the typed objects in `content/posts.ts`, `content/projects.ts`, and `content/profile.ts` and rebuild to publish changes. The types live in `lib/content-types.ts`. Use `pnpm dev` to preview edits.
 
-- Give each post, project, or page a unique `_id`, a nonempty slug, and an ISO publication date. Future entries are hidden until a render after their publication date. Rebuild for static routes and the sitemap.
-- Share a `translationKey` across translations and set each entry’s `language`. Slugs can differ for posts and projects. Missing translations fall back to English. The Now and Uses pages use `messages/*.json` unless overridden in `pages` with slug `now` or `uses`.
+- Give each post, project, or page a unique `_id`, a nonempty slug, and an ISO publication date. Use `status: 'draft'` until the entry is ready. To publish, remove `sample` and `needsReview`, complete all case study fields for projects, then set `status: 'published'`. Only live entries can be featured. Future entries are hidden until a render after their publication date. Rebuild for static routes and the sitemap.
+- Share a `translationKey` across translations and set each entry’s `language`. Slugs can differ for posts and projects. Missing translations fall back to English. The Now and Uses pages use `messages/*.json` unless overridden in `lib/content.ts` in `pages` with slug `now` or `uses`.
 - Put images and CVs in `public/`. Use a cover or gallery object such as `{ src: '/images/project.jpg', alt: 'Project dashboard' }`. Set CV links and localized testimonials in `settings`.
-- Edit experience, qualifications, and current tools in the same file. The technology list includes tools referenced by projects, posts, and jobs.
+- Keep unverified work history and qualifications marked `needsReview` to hide them. Register technology names in `content/technologies.ts` before referencing them. The public list includes current tools and tools used in published work.
+- Run `pnpm test` to verify image and CV files. The data module checks content with Zod when the site builds, including duplicate routes, missing English originals, unsupported languages, and unsafe links.
 
 Markdown supports GFM tables, task lists, footnotes, heading permalinks, and sanitized content. Raw HTML is intentionally disabled. Code example:
 
@@ -58,7 +59,7 @@ pnpm test:e2e
 pnpm exec lhci autorun
 ```
 
-CI runs static checks, unit tests, production build, and Chromium/axe tests in both themes. A deployment-status workflow runs Lighthouse on successful Vercel previews. Protected previews need a Vercel protection-bypass mechanism before CI can crawl them. Lighthouse 95 is a target, not a guaranteed measured score. RSS excludes sample posts, so the initial feed is intentionally empty.
+CI runs static checks, unit tests, production build, and Chromium/axe tests in both themes. A deployment-status workflow runs Lighthouse on successful Vercel previews. Protected previews need a Vercel protection-bypass mechanism before CI can crawl them. Lighthouse 95 is a target, not a guaranteed measured score. RSS excludes drafts, samples, and posts marked noindex.
 
 Import this existing Git repository into Vercel, select Next.js, use Node 24, and add environment variables from `.env.example`. Deploy a preview, verify forms with real credentials, then connect `sthefanoc.com`. Vercel Analytics loads only when VERCEL_ENV=production, keeping local builds and previews free of analytics requests. No deployment is performed by local setup.
 
@@ -70,7 +71,7 @@ Add the locale to `lib/i18n/routing.ts`, create a message file with the exact En
 
 ## Editorial checklist
 
-The owner supplied current employment and tools, but not leadership scope, project outcomes, or testimonials. Leadership copy is framed as working principles; no management scope, client endorsements, or impact metrics are fabricated. Before launch, review old experience dates (especially Masteradin), education/certification details, both project case studies, and the three sample posts. Add the CV under `public/` and link it in `settings.cv` and replace sample content. The project thumbnails are illustrative interface studies, not verified screenshots of historical applications.
+Review old employment dates, education, and historical case studies before publishing them. Use only verified outcomes and testimonials with permission. Drafts are hidden from site visitors but remain readable in the repository. Keep confidential material out of all content files.
 
 TypeScript 7 supplies the native compiler through `@typescript/native`. The `typescript` package aliases the official TypeScript 6 compatibility API for ESLint/Next.js tooling, following Microsoft’s side-by-side guidance.
 
