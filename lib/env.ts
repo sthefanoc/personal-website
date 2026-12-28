@@ -23,11 +23,11 @@ export const env = z
   .parse(process.env);
 const sharedFormsReady = Boolean(
   env.RESEND_API_KEY &&
-    env.RESEND_FROM &&
-    env.TURNSTILE_SECRET_KEY &&
-    env.NEXT_PUBLIC_TURNSTILE_SITE_KEY &&
-    env.UPSTASH_REDIS_REST_URL &&
-    env.UPSTASH_REDIS_REST_TOKEN,
+  env.RESEND_FROM &&
+  env.TURNSTILE_SECRET_KEY &&
+  env.NEXT_PUBLIC_TURNSTILE_SITE_KEY &&
+  env.UPSTASH_REDIS_REST_URL &&
+  env.UPSTASH_REDIS_REST_TOKEN,
 );
 
 export function isFormReady(kind: 'contact' | 'newsletter') {
