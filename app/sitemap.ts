@@ -1,5 +1,6 @@
+import { siteSlugs } from '@/lib/site-pages';
 import type { MetadataRoute } from 'next';
-import { getContents } from '@/lib/sanity/data';
+import { getContents } from '@/lib/data';
 import { env } from '@/lib/env';
 import { routing } from '@/lib/i18n/routing';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -14,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/contact',
     '/now',
     '/uses',
+    ...siteSlugs.map((slug) => '/' + slug),
   ];
   const entries: MetadataRoute.Sitemap = [];
   for (const locale of routing.locales) {
@@ -27,7 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
       });
     for (const type of ['post', 'project'] as const) {
-      for (const item of await getContents(type, locale)) {
+      for (const item of getContents(type, locale)) {
         if (item.sample || item.seo?.noindex) continue;
         const prefix = type === 'post' ? 'blog' : 'projects';
         entries.push({

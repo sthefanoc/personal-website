@@ -1,17 +1,17 @@
-import { getStaticContentParams } from '@/lib/sanity/data';
+import { getStaticContentParams } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { getContent } from '@/lib/sanity/data';
+import { getContent } from '@/lib/data';
 import { Markdown } from '@/components/markdown';
 import { ProjectArt } from '@/components/project-art';
 import { TranslationLinks } from '@/components/translation-links';
-import { SanityImage } from '@/components/sanity-image';
+import { ContentImage } from '@/components/content-image';
 import { pageMetadata, JsonLd } from '@/lib/seo';
 import { env } from '@/lib/env';
 type Props = { params: Promise<{ locale: string; slug: string }> };
 export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params;
-  const item = await getContent('project', slug, locale);
+  const item = getContent('project', slug, locale);
   return item
     ? pageMetadata(
         locale,
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function Project({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const item = await getContent('project', slug, locale);
+  const item = getContent('project', slug, locale);
   if (!item) notFound();
   const t = await getTranslations('projects');
   const c = await getTranslations('common');
@@ -51,7 +51,7 @@ export default async function Project({ params }: Props) {
         {item.language !== locale && <p className="notice">{c('fallback')}</p>}
       </header>
       {item.cover ? (
-        <SanityImage image={item.cover} />
+        <ContentImage image={item.cover} />
       ) : (
         <ProjectArt kind={item.slug} large />
       )}
@@ -82,7 +82,7 @@ export default async function Project({ params }: Props) {
       {!!item.gallery?.length && (
         <div className="project-gallery">
           {item.gallery.map((image, index) => (
-            <SanityImage key={index} image={image} />
+            <ContentImage key={index} image={image} />
           ))}
         </div>
       )}

@@ -1,10 +1,10 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/lib/i18n/navigation';
-import { getContents, getTestimonials, getSettings } from '@/lib/sanity/data';
+import { getContents, getTestimonials, getSettings } from '@/lib/data';
 import { ProjectCard, PostCard } from '@/components/content-cards';
 import { Reveal } from '@/components/reveal';
 import { Button } from '@/components/ui/button';
-import { currentTools } from '@/lib/seed-content';
+import { currentTools } from '@/lib/content';
 import { pageMetadata, JsonLd } from '@/lib/seo';
 import { env } from '@/lib/env';
 export async function generateMetadata({
@@ -14,7 +14,7 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'home' });
-  return pageMetadata(locale, '', 'Developer & builder', t('intro'));
+  return pageMetadata(locale, '', t('job'), t('intro'));
 }
 export default async function Home({
   params,
@@ -24,12 +24,12 @@ export default async function Home({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('home');
-  const [projects, posts, testimonials, settings] = await Promise.all([
-    getContents('project', locale),
-    getContents('post', locale),
-    getTestimonials(locale),
-    getSettings(),
-  ]);
+  const projects = getContents('project', locale);
+  const featured = projects.filter((project) => project.featured).slice(0, 2);
+  const nav = await getTranslations('nav');
+  const posts = getContents('post', locale);
+  const testimonials = getTestimonials(locale);
+  const settings = getSettings();
   return (
     <>
       <JsonLd
@@ -71,8 +71,11 @@ export default async function Home({
               <Button asChild>
                 <Link href="/projects">{t('work')}</Link>
               </Button>
-              <Link className="text-link" href="/about">
-                {t('about')}
+              <Link className="text-link" href="/resume">
+                {nav('resume')}
+              </Link>
+              <Link className="text-link" href="/contact">
+                {nav('contact')}
               </Link>
             </div>
             <div className="current-role">
@@ -89,9 +92,9 @@ export default async function Home({
           <div className="orbit orbit-two" />
           <div className="orbit orbit-three" />
           <div className="orbit-grid" />
-          <span className="orbit-label label-top">CONTEXT</span>
-          <span className="orbit-label label-right">CRAFT</span>
-          <span className="orbit-label label-bottom">CURIOSITY</span>
+          <span className="orbit-label label-top">{t('context')}</span>
+          <span className="orbit-label label-right">{t('craft')}</span>
+          <span className="orbit-label label-bottom">{t('curiosity')}</span>
           <div className="hero-symbol">
             s<span>c</span>
             <b>.</b>
@@ -107,42 +110,41 @@ export default async function Home({
           </span>
         </div>
       </section>
-      <section className="section container">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">{t('selected')}</p>
-            <h2>{t('selectedIntro')}</h2>
+      {featured.length > 0 && (
+        <section className="section container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">{t('selected')}</p>
+              <h2>{t('selectedIntro')}</h2>
+            </div>
+            <Link className="text-link" href="/projects">
+              {t('allProjects')}
+            </Link>
           </div>
-          <Link className="text-link" href="/projects">
-            {t('allProjects')}
-          </Link>
-        </div>
-        <div className="projects-grid">
-          {projects
-            .filter((p) => p.featured)
-            .slice(0, 2)
-            .map((item) => (
+          <div className="projects-grid">
+            {featured.map((item) => (
               <Reveal key={item._id}>
                 <ProjectCard item={item} />
               </Reveal>
             ))}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
       <section className="approach-section">
         <Reveal className="container approach-grid">
           <div className="approach-art" aria-hidden="true">
             <span>{'{'} </span>
             <i>
-              understand
+              {t('understand')}
               <br />
-              build
+              {t('build')}
               <br />
-              learn
+              {t('learn')}
             </i>
             <span> {'}'}</span>
           </div>
           <div>
-            <p className="eyebrow">ENGINEERING WITH PERSPECTIVE</p>
+            <p className="eyebrow">{nav('engineering')}</p>
             <h2>{t('approach')}</h2>
             <p>{t('approachBody')}</p>
             <Link className="text-link" href="/about">
@@ -151,38 +153,42 @@ export default async function Home({
           </div>
         </Reveal>
       </section>
-      <section className="section container writing-section">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">{t('writing')}</p>
-            <h2>{t('writingIntro')}</h2>
-          </div>
-          <Link className="text-link" href="/blog">
-            {t('allPosts')}
-          </Link>
-        </div>
-        <div>
-          {posts.slice(0, 3).map((item) => (
-            <PostCard key={item._id} item={item} />
-          ))}
-        </div>
-      </section>
-      <section className="container tools-section">
-        <div>
-          <p className="eyebrow">{t('tools')}</p>
-          <p>{t('toolsBody')}</p>
-        </div>
-        <div className="tool-pills">
-          {currentTools.map((tool) => (
-            <Link
-              key={tool}
-              href={`/technologies/${tool.toLowerCase().replaceAll('.', '').replaceAll(' ', '-')}`}
-            >
-              {tool}
+      {posts.length > 0 && (
+        <section className="section container writing-section">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">{t('writing')}</p>
+              <h2>{t('writingIntro')}</h2>
+            </div>
+            <Link className="text-link" href="/blog">
+              {t('allPosts')}
             </Link>
-          ))}
-        </div>
-      </section>
+          </div>
+          <div>
+            {posts.slice(0, 3).map((item) => (
+              <PostCard key={item._id} item={item} />
+            ))}
+          </div>
+        </section>
+      )}
+      {currentTools.length > 0 && (
+        <section className="container tools-section">
+          <div>
+            <p className="eyebrow">{t('tools')}</p>
+            <p>{t('toolsBody')}</p>
+          </div>
+          <div className="tool-pills">
+            {currentTools.map((tool) => (
+              <Link
+                key={tool}
+                href={`/technologies/${tool.toLowerCase().replaceAll('.', '').replaceAll(' ', '-')}`}
+              >
+                {tool}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
       {testimonials.length > 0 && (
         <section className="section container">
           {testimonials.map((item) => (

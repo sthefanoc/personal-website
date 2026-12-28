@@ -6,7 +6,8 @@ export default defineConfig([
   ...nextTs,
   globalIgnores([
     '.next/**',
-    'sanity/types.ts',
+    '.open-next/**',
+    '.wrangler/**',
     'next-env.d.ts',
     'playwright-report/**',
     'test-results/**',

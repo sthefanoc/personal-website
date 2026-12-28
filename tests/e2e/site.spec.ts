@@ -64,10 +64,10 @@ test('locale switch preserves article with fallback notice', async ({
 });
 test('search and technology filters work', async ({ page }) => {
   await page.goto('/en/blog');
-  await page.getByRole('searchbox').fill('boundaries');
+  await page.getByRole('searchbox').fill('markdown');
   await expect(page.locator('.post-row')).toHaveCount(1);
   await page.goto('/en/projects');
-  await page.getByRole('button', { name: 'GraphQL', exact: true }).click();
+  await page.getByRole('button', { name: 'TypeScript', exact: true }).click();
   await expect(page.locator('.project-card')).toHaveCount(1);
 });
 test('mobile navigation traps focus, closes, and has no horizontal overflow', async ({

@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { getContents } from '@/lib/sanity/data';
+import { getContents } from '@/lib/data';
 import { PageIntro } from '@/components/page-intro';
 import { ProjectCard } from '@/components/content-cards';
 import { ContentFilter } from '@/components/content-filter';
@@ -21,7 +21,7 @@ export default async function Projects({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('projects');
-  const projects = await getContents('project', locale);
+  const projects = getContents('project', locale);
   return (
     <div className="container page-space">
       <PageIntro eyebrow={t('eyebrow')} title={t('title')} intro={t('intro')} />

@@ -1,8 +1,10 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Code2, Link2 } from 'lucide-react';
 import { Link } from '@/lib/i18n/navigation';
 import { NewsletterForm } from './forms';
+import { secondaryPages } from './navigation';
 export async function Footer() {
+  const locale = await getLocale();
   const t = await getTranslations('footer');
   const nav = await getTranslations('nav');
   return (
@@ -22,14 +24,13 @@ export async function Footer() {
           </Link>
           <p>{t('note')}</p>
         </div>
-        <nav aria-label="Footer">
-          {(['now', 'uses', 'technologies', 'newsletter'] as const).map(
-            (path) => (
-              <Link key={path} href={`/${path}`}>
-                {nav(path)}
-              </Link>
-            ),
-          )}
+        <nav aria-label={nav('secondary')}>
+          {secondaryPages.map((path) => (
+            <Link key={path} href={`/${path}`}>
+              {nav(path)}
+            </Link>
+          ))}
+          <a href={`/${locale}/rss.xml`}>RSS</a>
         </nav>
         <div className="socials">
           <a href="https://github.com/sthefanoc" aria-label="GitHub">
