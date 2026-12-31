@@ -1,3 +1,4 @@
+import { RepositoryLink } from '@/components/repository-link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PageIntro } from '@/components/page-intro';
 import { getContents, getTechnologies } from '@/lib/data';
@@ -46,6 +47,7 @@ export default async function Technologies({
                 t(currentTools.includes(tool.name) ? 'current' : 'archive')}
             </p>
             {tool.proficiencyNote && <p>{tool.proficiencyNote}</p>}
+            {tool.repository && <RepositoryLink repository={tool.repository} />}
             {projects
               .filter((p) => p.technologies.includes(tool.name))
               .map((p) => (

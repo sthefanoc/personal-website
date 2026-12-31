@@ -76,5 +76,6 @@ export type Technology = {
   slug: string;
   category?: string;
   description?: string;
+  repository?: string;
   proficiencyNote?: string;
 };

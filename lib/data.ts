@@ -79,7 +79,9 @@ export function getTechnologies() {
       ...getExperiences(),
     ].flatMap((item) => item.technologies ?? []),
   ]);
-  return technologies.filter((item) => visible.has(item.name));
+  return technologies.filter(
+    (item) => item.repository || visible.has(item.name),
+  );
 }
 
 export function getStaticContentParams(type: 'post' | 'project') {

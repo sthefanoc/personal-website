@@ -1,3 +1,4 @@
+import { RepositoryLink } from '@/components/repository-link';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getContents, getTechnologies, getExperiences } from '@/lib/data';
@@ -31,6 +32,9 @@ export default async function Technology({
   const tool = getTechnologies().find((tool) => tool.slug === slug);
   const experience = getExperiences();
   if (!tool) notFound();
+  const relatedPosts = posts.filter((post) =>
+    post.technologies.includes(tool.name),
+  );
   return (
     <div className="container page-space simple-page">
       <PageIntro
@@ -40,6 +44,11 @@ export default async function Technology({
       />
       {tool.description && <p className="mb-8">{tool.description}</p>}
       <h2>{t('evidence')}</h2>
+      {tool.repository && (
+        <p className="mt-6">
+          <RepositoryLink repository={tool.repository} />
+        </p>
+      )}
       {experience
         .filter((e) => e.technologies?.includes(tool.name))
         .map((e) => (
@@ -56,16 +65,14 @@ export default async function Technology({
             </Link>
           </p>
         ))}
-      <h2 className="mt-12">{t('posts')}</h2>
-      {posts
-        .filter((p) => p.technologies.includes(tool.name))
-        .map((p) => (
-          <p className="mt-6" key={p._id}>
-            <Link className="text-link" href={`/blog/${p.slug}`}>
-              {p.title}
-            </Link>
-          </p>
-        ))}
+      {relatedPosts.length > 0 && <h2 className="mt-12">{t('posts')}</h2>}
+      {relatedPosts.map((p) => (
+        <p className="mt-6" key={p._id}>
+          <Link className="text-link" href={`/blog/${p.slug}`}>
+            {p.title}
+          </Link>
+        </p>
+      ))}
     </div>
   );
 }
