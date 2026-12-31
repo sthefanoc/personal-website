@@ -7,7 +7,7 @@ import {
   newsletterSchema,
   type FormResult,
 } from '@/lib/form-schema';
-import { formsReady, env } from '@/lib/env';
+import { isFormReady, env } from '@/lib/env';
 import { protect, redis, tokenHash } from '@/lib/security';
 import { routing } from '@/lib/i18n/routing';
 import { hasLocale } from 'next-intl';
@@ -18,7 +18,7 @@ export async function submitForm(
 ): Promise<FormResult> {
   const locale = hasLocale(routing.locales, localeValue) ? localeValue : 'en';
   const t = await getTranslations({ locale, namespace: 'forms' });
-  if (!formsReady) return { status: 'error', message: t('unavailable') };
+  if (!isFormReady(kind)) return { status: 'error', message: t('unavailable') };
   const parsed = (
     kind === 'contact' ? contactSchema : newsletterSchema
   ).safeParse(Object.fromEntries(data));
