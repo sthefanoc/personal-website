@@ -38,3 +38,9 @@ The same link appears on the index and the individual technology page. People ca
 2. Pick a project where a reader can find a concrete use for the tool. Skip indirect dependencies.
 3. Check the generated route. For example, Socket.IO becomes `/en/technologies/socketio`.
 4. Revisit the link if the repository changes names or becomes private. A local test can catch a malformed path, but it cannot tell when access changes on GitHub.
+
+## Where work experience fits
+
+Some tools make more sense in a job description. At E-Deploy, I used Selenium to automate browser tasks while working on self-checkout software. At MasteradIn, I used it for marketing automation. A visitor opening the Selenium page can now see both roles, even though neither example needs a public code link.
+
+The timeline and résumé share dates, employers and technology names. Each role has a title and description in English, Portuguese, Spanish and French. The text download uses the same localized entries as the printable résumé. That keeps a correction to a job date in one place and lets each translation describe the work naturally.

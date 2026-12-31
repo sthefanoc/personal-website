@@ -5,6 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { posts, projects } from '../../lib/content';
 import {
   getContents,
+  getExperiences,
+  getQualifications,
   getStaticContentParams,
   getContent,
   getTechnologies,
@@ -67,6 +69,25 @@ describe('local content', () => {
       posts.splice(0, posts.length, ...snapshot);
     }
   });
+  it.each(routing.locales)(
+    'provides localized work and education in %s',
+    (locale) => {
+      const jobs = getExperiences(locale);
+      expect(jobs.filter((job) => job.company === 'Unilever')).toHaveLength(3);
+      expect(
+        jobs.filter((job) => !job.endDate).map((job) => job.company),
+      ).toEqual(['Unwrapit']);
+      for (const job of jobs) {
+        expect(job.role).toBeTruthy();
+        expect(job.description).toBeTruthy();
+        if (job.endDate) expect(job.endDate > job.startDate).toBe(true);
+      }
+      expect(getQualifications(locale).map((q) => q.title)).toEqual(
+        Array(5).fill(expect.any(String)),
+      );
+      expect(getTechnologies().map((tool) => tool.slug)).toContain('selenium');
+    },
+  );
   it('creates distinct technology routes', () => {
     const slugs = getTechnologies().map((t) => t.slug);
     expect(slugs).toContain('react');

@@ -1,3 +1,4 @@
+import type { Locale } from '@/lib/i18n/routing';
 import { RepositoryLink } from '@/components/repository-link';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -9,7 +10,7 @@ import { pageMetadata } from '@/lib/seo';
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: string; slug: string }>;
+  params: Promise<{ locale: Locale; slug: string }>;
 }) {
   const { locale, slug } = await params;
   return pageMetadata(
@@ -22,7 +23,7 @@ export async function generateMetadata({
 export default async function Technology({
   params,
 }: {
-  params: Promise<{ locale: string; slug: string }>;
+  params: Promise<{ locale: Locale; slug: string }>;
 }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
@@ -30,7 +31,7 @@ export default async function Technology({
   const projects = getContents('project', locale);
   const posts = getContents('post', locale);
   const tool = getTechnologies().find((tool) => tool.slug === slug);
-  const experience = getExperiences();
+  const experience = getExperiences(locale);
   if (!tool) notFound();
   const relatedPosts = posts.filter((post) =>
     post.technologies.includes(tool.name),

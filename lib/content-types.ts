@@ -1,3 +1,5 @@
+import type { Locale } from './i18n/routing';
+
 export type Content = {
   _id: string;
   _type: 'post' | 'project' | 'page';
@@ -35,11 +37,11 @@ export type Content = {
 export type Experience = {
   _id: string;
   company: string;
-  role: string;
+  role: Record<Locale, string>;
   location?: string;
   startDate: string;
   endDate?: string;
-  description?: string;
+  description: Record<Locale, string>;
   achievements?: string[];
   teamSize?: number;
   peopleManaged?: number;
@@ -63,7 +65,7 @@ export type Settings = {
 export type Qualification = {
   _id: string;
   _type: 'education' | 'certification';
-  title: string;
+  title: string | Record<Locale, string>;
   institution: string;
   period?: string;
   description?: string;

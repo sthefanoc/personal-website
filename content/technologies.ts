@@ -56,7 +56,8 @@ const examples: Record<string, string> = {
   pytest: 'futverso',
 };
 
-const names = [...currentTools, ...Object.keys(examples)];
+const professionalTools = ['HTML', 'CSS', 'Selenium', 'Google Ads'];
+const names = [...currentTools, ...professionalTools, ...Object.keys(examples)];
 export const technologies: Technology[] = names.map((name) => ({
   _id: name,
   repository: examples[name],
