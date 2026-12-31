@@ -5,6 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { posts, projects } from '../../lib/content';
 import {
   getContents,
+  getExperiences,
+  getQualifications,
   getStaticContentParams,
   getContent,
   getTechnologies,
@@ -67,9 +69,31 @@ describe('local content', () => {
       posts.splice(0, posts.length, ...snapshot);
     }
   });
+  it.each(routing.locales)(
+    'provides localized work and education in %s',
+    (locale) => {
+      const jobs = getExperiences(locale);
+      expect(jobs.filter((job) => job.company === 'Unilever')).toHaveLength(3);
+      expect(
+        jobs.filter((job) => !job.endDate).map((job) => job.company),
+      ).toEqual(['Unwrapit']);
+      for (const job of jobs) {
+        expect(job.role).toBeTruthy();
+        expect(job.description).toBeTruthy();
+        if (job.endDate) expect(job.endDate > job.startDate).toBe(true);
+      }
+      expect(getQualifications(locale).map((q) => q.title)).toEqual(
+        Array(5).fill(expect.any(String)),
+      );
+      expect(getTechnologies().map((tool) => tool.slug)).toContain('selenium');
+    },
+  );
   it('creates distinct technology routes', () => {
     const slugs = getTechnologies().map((t) => t.slug);
     expect(slugs).toContain('react');
+    expect(getTechnologies()).toContainEqual(
+      expect.objectContaining({ slug: 'socketio', repository: 'cidadezinha' }),
+    );
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 });
@@ -83,11 +107,20 @@ describe('publication checks', () => {
         status: 'draft' as const,
         slug: 'future-draft',
         _id: 'draft-test',
+        technologies: ['Draft tool'],
         translationKey: 'draft-test',
         featured: false,
       };
+      local.technologies.push({
+        _id: 'draft-tool',
+        name: 'Draft tool',
+        slug: 'draft-tool',
+      });
       all.push(draft);
       try {
+        expect(getTechnologies().map((tool) => tool.slug)).not.toContain(
+          'draft-tool',
+        );
         expect(getContent(type, draft.slug, 'en')).toBeUndefined();
         expect(getContents(type, 'en').map((item) => item._id)).not.toContain(
           draft._id,
@@ -97,6 +130,7 @@ describe('publication checks', () => {
         );
       } finally {
         all.pop();
+        local.technologies.pop();
       }
     }
     const visible = new Set([
@@ -109,8 +143,13 @@ describe('publication checks', () => {
         ...local.experiences.filter((e) => !e.needsReview),
       ].flatMap((item) => item.technologies ?? []),
     ]);
-    for (const technology of getTechnologies())
-      expect(visible.has(technology.name)).toBe(true);
+    for (const technology of getTechnologies()) {
+      if (technology.repository) {
+        expect(technology.repository).toMatch(/^[a-z0-9][a-z0-9.-]*$/);
+      } else {
+        expect(visible.has(technology.name)).toBe(true);
+      }
+    }
   });
   it('checks cover, gallery and CV files on disk', () => {
     const images = [...posts, ...projects, ...local.pages].flatMap((item) => [

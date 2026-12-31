@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/lib/i18n/navigation';
 import type { Locale } from '@/lib/i18n/routing';
 import { sitePages } from '@/lib/site-pages';
-import { getExperiences } from '@/lib/data';
+import { getExperiences, getQualifications } from '@/lib/data';
 import { PageIntro } from './page-intro';
 import { PrintButton } from './print-button';
 import './site-page.css';
@@ -29,22 +29,31 @@ export async function SitePage({
       year: 'numeric',
       timeZone: 'UTC',
     });
-    const jobs = getExperiences()
-      .filter((job) => !job.needsReview)
-      .map((job) => ({
-        company: job.company,
-        period:
-          date.format(new Date(job.startDate)) +
-          ' – ' +
-          (job.endDate ? date.format(new Date(job.endDate)) : t('present')),
-        role: job.role,
-        stack: job.technologies?.join(' · '),
-      }));
+    const about = await getTranslations('about');
+    const education = getQualifications(locale).map((q) =>
+      [q.title, q.institution, q.period].join(' · '),
+    );
+    const jobs = getExperiences(locale).map((job) => ({
+      company: job.company,
+      period:
+        date.format(new Date(job.startDate)) +
+        ' – ' +
+        (job.endDate ? date.format(new Date(job.endDate)) : t('present')),
+      role: job.role,
+      description: job.description,
+      stack: job.technologies?.join(' · '),
+    }));
     const text = [
       'Sthefano Carvalho',
       email,
       summary,
-      ...jobs.map((j) => [j.company, j.period, j.role, j.stack].join('\n')),
+      ...jobs.map((j) =>
+        [j.company, j.period, j.role, j.description, j.stack]
+          .filter(Boolean)
+          .join('\n'),
+      ),
+      [about('education'), ...education].join('\n'),
+      about('languages'),
     ].join('\n\n');
     return (
       <article className="container page-space simple-page resume-page">
@@ -55,9 +64,19 @@ export async function SitePage({
             <p className="eyebrow">{j.period}</p>
             <h2 className="my-3">{j.company}</h2>
             <p>{j.role}</p>
-            <p>{j.stack}</p>
+            <p className="my-3">{j.description}</p>
+            {j.stack && <p>{j.stack}</p>}
           </section>
         ))}
+        <section className="my-10">
+          <h2 className="my-3">{about('education')}</h2>
+          <ul>
+            {education.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <p className="mt-6">{about('languages')}</p>
+        </section>
         <div className="flex flex-wrap items-center gap-6 print:hidden">
           <PrintButton label={print} />
           <a

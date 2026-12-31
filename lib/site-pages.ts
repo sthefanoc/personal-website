@@ -12,7 +12,7 @@ export const sitePages: Record<Locale, Copy> = {
   en: {
     resume: [
       'Résumé',
-      'Full-stack developer in São Paulo, Brazil. I build interfaces with React and TypeScript and backends with Django. My background spans business, growth and data.',
+      'Full-stack developer in São Paulo, Brazil. I build interfaces with React and TypeScript and backends with Django. Before joining Unwrapit, I built self-checkout software at E-Deploy and co-founded a growth consultancy.',
       'Print or save as PDF',
     ],
     engineering: [
@@ -56,7 +56,7 @@ export const sitePages: Record<Locale, Copy> = {
   pt: {
     resume: [
       'Currículo',
-      'Desenvolvedor full stack em São Paulo, Brasil. Crio interfaces com React e TypeScript e serviços com Django. Tenho experiência em negócios, crescimento e dados.',
+      'Desenvolvedor full stack em São Paulo, Brasil. Crio interfaces com React e TypeScript e serviços com Django. Antes da Unwrapit, desenvolvi software de autoatendimento na E-Deploy e cofundei uma consultoria de crescimento.',
       'Imprimir ou salvar em PDF',
     ],
     engineering: [
@@ -100,7 +100,7 @@ export const sitePages: Record<Locale, Copy> = {
   es: {
     resume: [
       'Currículum',
-      'Desarrollador full stack en São Paulo, Brasil. Creo interfaces con React y TypeScript y servicios con Django. Tengo experiencia en negocios, crecimiento y datos.',
+      'Desarrollador full stack en São Paulo, Brasil. Creo interfaces con React y TypeScript y servicios con Django. Antes de incorporarme a Unwrapit, desarrollé software de autopago en E-Deploy y cofundé una consultora de crecimiento.',
       'Imprimir o guardar en PDF',
     ],
     engineering: [
@@ -144,7 +144,7 @@ export const sitePages: Record<Locale, Copy> = {
   fr: {
     resume: [
       'CV',
-      'Développeur full stack à São Paulo, au Brésil. Je crée des interfaces avec React et TypeScript et des services avec Django. Mon parcours associe gestion, croissance et données.',
+      'Développeur full stack à São Paulo, au Brésil. Je crée des interfaces avec React et TypeScript et des services avec Django. Avant de rejoindre Unwrapit, j’ai développé des logiciels de caisse en libre-service chez E-Deploy et cofondé un cabinet de conseil en croissance.',
       'Imprimer ou enregistrer en PDF',
     ],
     engineering: [

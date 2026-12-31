@@ -1,3 +1,4 @@
+import type { Locale } from '@/lib/i18n/routing';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/lib/i18n/navigation';
 import { getExperiences, getSettings, getQualifications } from '@/lib/data';
@@ -7,7 +8,7 @@ import { pageMetadata } from '@/lib/seo';
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: string }>;
+  params: Promise<{ locale: Locale }>;
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'about' });
@@ -16,7 +17,7 @@ export async function generateMetadata({
 export default async function About({
   params,
 }: {
-  params: Promise<{ locale: string }>;
+  params: Promise<{ locale: Locale }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -24,11 +25,9 @@ export default async function About({
   const c = await getTranslations('common');
   const nav = await getTranslations('nav');
   const home = await getTranslations('home');
-  const experience = getExperiences().filter((item) => !item.needsReview);
+  const experience = getExperiences(locale);
   const settings = getSettings();
-  const qualifications = getQualifications().filter(
-    (item) => !item.needsReview,
-  );
+  const qualifications = getQualifications(locale);
   const cv =
     settings?.cv?.find((c) => c.language === locale) ||
     settings?.cv?.find((c) => c.language === 'en');
@@ -81,7 +80,7 @@ export default async function About({
                   <h3>{item.role}</h3>
                   <p className="company">{item.company}</p>
                   {item.description && <Markdown body={item.description} />}
-                  <p>{item.technologies?.join(' · ')}</p>
+                  {item.technologies && <p>{item.technologies.join(' · ')}</p>}
                   {!!item.achievements?.length && (
                     <ul>
                       {item.achievements!.map((a) => (

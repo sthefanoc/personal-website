@@ -1,6 +1,6 @@
 import { isPublic, validateContent } from './validate-content';
 import * as local from './content';
-import { routing } from './i18n/routing';
+import { routing, type Locale } from './i18n/routing';
 import type { Content } from './content-types';
 validateContent(local);
 const {
@@ -56,8 +56,14 @@ export function getContent(
   );
 }
 
-export function getExperiences() {
-  return experiences.filter((item) => !item.needsReview);
+export function getExperiences(locale: Locale = routing.defaultLocale) {
+  return experiences
+    .filter((item) => !item.needsReview)
+    .map((item) => ({
+      ...item,
+      role: item.role[locale],
+      description: item.description[locale],
+    }));
 }
 export function getSettings() {
   return settings;
@@ -67,8 +73,13 @@ export function getTestimonials(locale: string) {
     settings.testimonials?.filter((item) => item.language === locale) ?? []
   );
 }
-export function getQualifications() {
-  return qualifications.filter((item) => !item.needsReview);
+export function getQualifications(locale: Locale = routing.defaultLocale) {
+  return qualifications
+    .filter((item) => !item.needsReview)
+    .map((item) => ({
+      ...item,
+      title: typeof item.title === 'string' ? item.title : item.title[locale],
+    }));
 }
 export function getTechnologies() {
   const visible = new Set([
@@ -79,7 +90,9 @@ export function getTechnologies() {
       ...getExperiences(),
     ].flatMap((item) => item.technologies ?? []),
   ]);
-  return technologies.filter((item) => visible.has(item.name));
+  return technologies.filter(
+    (item) => item.repository || visible.has(item.name),
+  );
 }
 
 export function getStaticContentParams(type: 'post' | 'project') {
