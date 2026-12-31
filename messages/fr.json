@@ -89,7 +89,8 @@
     "title": "Un ingénieur avec une vision plus large.",
     "intro": "Je suis Sthefano Carvalho, développeur full stack chez Unwrapit depuis octobre 2022. Je travaille avec React et TypeScript côté frontend, et Django côté backend.",
     "story": "Avant le logiciel, le business.",
-    "storyBody": "Mon parcours passe par l’économie, les biens de consommation, le business intelligence et la croissance. J’ai cofondé Masteradin, en appliquant l’automatisation et le développement web aux enjeux des entreprises. Cette expérience guide encore mes questions et mes réalisations.",
+    "storyBody": "Chez Unilever, j’ai analysé des investissements et travaillé avec des distributeurs. J’ai ensuite cofondé MasteradIn, où j’ai commencé à automatiser des tâches marketing avec Python. De là, je suis passé au développement web en indépendant, aux caisses en libre-service chez E-Deploy, puis à l’équipe produit d’Unwrapit.",
+    "languages": "Langues · Portugais et anglais (langue maternelle ou bilingue), espagnol (maîtrise professionnelle complète) et français (niveau professionnel)",
     "experience": "Le chemin parcouru",
     "leadership": "Ma façon de travailler",
     "leadIntro": "Des principes que je valorise en ingénierie et en collaboration.",
@@ -173,7 +174,7 @@
     "usesTitle": "Les outils du quotidien.",
     "usesBody": "Mes outils actuels comprennent React, TypeScript, Django, Cursor, Codex, Claude et Webflow. Cette page évoluera à mesure que j’en documenterai les détails.",
     "current": "Outils actuels",
-    "archive": "Outils des projets",
+    "archive": "Expérience et projets",
     "evidence": "Projets utilisant cet outil",
     "posts": "Articles associés"
   }
