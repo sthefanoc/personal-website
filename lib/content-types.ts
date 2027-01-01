@@ -8,6 +8,7 @@ export type Content = {
   slug: string;
   language: string;
   translationKey: string;
+  translationMethod?: 'ai' | 'human';
   summary: string;
   body: string;
   tags: string[];

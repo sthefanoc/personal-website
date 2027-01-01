@@ -1,3 +1,4 @@
+import { TranslationNotice } from '@/components/translation-notice';
 import { getStaticContentParams } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -117,6 +118,11 @@ export default async function Post({ params }: Props) {
             </span>
           )}
         </div>
+        <TranslationNotice
+          post={post}
+          notice={t('aiTranslation')}
+          label={t('readOriginal')}
+        />
         {post.sample && <p className="notice">{t('sample')}</p>}
         {post.language !== locale && (
           <p className="notice" lang={locale}>

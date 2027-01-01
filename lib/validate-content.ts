@@ -19,6 +19,7 @@ const entry = z.object({
   slug,
   language: locale,
   translationKey: text,
+  translationMethod: z.enum(['ai', 'human']).optional(),
   summary: text,
   body: text,
   status: z.enum(['draft', 'published']),
@@ -103,6 +104,11 @@ export function validateContent(data: typeof LocalContent) {
         (type === 'page' && !['now', 'uses'].includes(item.slug))
       )
         throw new Error('Invalid route: ' + item._id);
+      if (
+        item.translationMethod &&
+        (type !== 'post' || item.language === routing.defaultLocale)
+      )
+        throw new Error('Invalid translation method for original: ' + item._id);
       // A shared slug is safe only for translations of the same work.
       if (
         bySlug.has(item.slug) &&

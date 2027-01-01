@@ -27,6 +27,8 @@
     "shortcutHelp": "Use the arrow keys to move between pages, then press Enter to open one."
   },
   "common": {
+    "aiTranslation": "This article was translated from English using AI. The translation may contain minor inaccuracies.",
+    "readOriginal": "Read the original article in English",
     "skip": "Skip to content",
     "all": "All",
     "read": "Read article",

@@ -27,6 +27,8 @@
     "shortcutHelp": "Use as setas para percorrer as páginas e pressione Enter para abrir uma delas."
   },
   "common": {
+    "aiTranslation": "Este artigo foi originalmente escrito em inglês e traduzido para o português com o auxílio de inteligência artificial. A tradução pode conter pequenas imprecisões.",
+    "readOriginal": "Ler o artigo original em inglês",
     "skip": "Pular para o conteúdo",
     "all": "Todos",
     "read": "Ler artigo",

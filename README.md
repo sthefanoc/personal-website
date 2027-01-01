@@ -94,3 +94,18 @@ Use the Worker name `personal-website`, the production branch `production`, buil
 To verify the bundle locally without publishing, run `WORKERS_CI=1 pnpm run build` followed by `pnpm exec wrangler deploy --dry-run`. Check that the compressed size stays under your plan limit and that the self-reference matches the Worker name. Preview bindings are separate from production. Keep production credentials out of preview environments.
 
 The highlighter includes JavaScript and TypeScript to keep the Worker small. Register additional grammars in `lib/highlighter.ts` when adding code examples and check the bundle size again.
+
+## Editorial batches
+
+Open this checkout in a new Codex session and ask `$editorial-orchestrator Run the next editorial batch`. To work on just one brief, ask `$editorial-orchestrator Draft article 02`. To continue interrupted work, ask `$editorial-orchestrator Resume started articles`.
+
+The [skill](.agents/skills/editorial-orchestrator/SKILL.md) delegates writing and review inside Codex. The CLI manages the [backlog](editorial/plan.md) locally. It makes no model calls, creates no external tickets and never deploys.
+
+```sh
+pnpm editorial next       # Preview five eligible articles
+pnpm editorial show 02    # Inspect a brief and its assigned tasks
+pnpm editorial resume     # List started work and blockers
+pnpm editorial status     # Inspect the full backlog
+```
+
+Use one orchestrator at a time. Commit `editorial/progress.json` alongside finished work to resume from another checkout. Treat every tracked note as public. Keep sensitive interview material outside the repository. See [the implementation walkthrough](docs/editorial-orchestrator.md) for an example.
