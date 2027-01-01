@@ -27,6 +27,8 @@
     "shortcutHelp": "Usa las flechas para desplazarte entre páginas y pulsa Intro para abrir una."
   },
   "common": {
+    "aiTranslation": "Este artículo fue escrito originalmente en inglés y traducido al español con la ayuda de inteligencia artificial. La traducción puede contener pequeñas imprecisiones.",
+    "readOriginal": "Leer el artículo original en inglés",
     "skip": "Saltar al contenido",
     "all": "Todos",
     "read": "Leer artículo",
